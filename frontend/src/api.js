@@ -32,6 +32,7 @@ export const api = {
   deleteNote: (entryId, noteId) => request(`/entries/${entryId}/notes/${noteId}`, { method: 'DELETE' }),
 
   saveReview: (entryId, body) => request(`/entries/${entryId}/review`, { method: 'POST', body: JSON.stringify(body) }),
+  getPublicReview: (id) => request(`/public/reviews/${id}`),
 
   addChallenge: (entryId, description) => request(`/entries/${entryId}/challenges`, { method: 'POST', body: JSON.stringify({ description }) }),
   toggleChallenge: (entryId, challengeId) => request(`/entries/${entryId}/challenges/${challengeId}/done`, { method: 'PATCH' }),

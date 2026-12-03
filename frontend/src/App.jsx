@@ -4,6 +4,7 @@ import Register from './Register';
 import Dashboard from './Dashboard';
 import AddGame from './AddGame';
 import EntryDetail from './EntryDetail';
+import PublicReview from './PublicReview';
 
 const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem('token');
@@ -19,6 +20,7 @@ const App = () => {
         <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
         <Route path="/entries/new" element={<PrivateRoute><AddGame /></PrivateRoute>} />
         <Route path="/entries/:id" element={<PrivateRoute><EntryDetail /></PrivateRoute>} />
+        <Route path="/reviews/:id" element={<PublicReview />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>

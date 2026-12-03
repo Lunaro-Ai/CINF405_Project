@@ -259,6 +259,19 @@ const EntryDetail = () => {
             <button type="submit" style={{ background: '#c8102e', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}>
               Save review
             </button>
+            {entry.review && entry.review.shared && (
+              <button
+                type="button"
+                onClick={() => {
+                  const url = `${window.location.origin}/reviews/${entry.review.id}`;
+                  navigator.clipboard.writeText(url);
+                  alert('Share link copied:\n' + url);
+                }}
+                style={{ marginLeft: '8px', background: 'transparent', color: '#aaa', border: '1px solid #333', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}
+              >
+                Copy share link
+              </button>
+            )}
           </form>
         )}
       </section>

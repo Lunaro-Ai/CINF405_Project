@@ -7,6 +7,7 @@ import entriesRoutes from './routes/entries.js';
 import notesRoutes from './routes/notes.js';
 import reviewsRoutes from './routes/reviews.js';
 import challengesRoutes from './routes/challenges.js';
+import publicReviewsRoutes from './routes/publicReviews.js';
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use('/api/entries', entriesRoutes);
 app.use('/api/entries/:entryId/notes', notesRoutes);
 app.use('/api/entries/:entryId/review', reviewsRoutes);
 app.use('/api/entries/:entryId/challenges', challengesRoutes);
+app.use('/api/public/reviews', publicReviewsRoutes);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server running on http://localhost:${process.env.PORT}`);
