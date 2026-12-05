@@ -1,0 +1,184 @@
+.entry-page {
+  padding: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.entry-back {
+  color: #aaa;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.entry-banner {
+  margin: 16px 0;
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.entry-title {
+  margin: 0;
+}
+
+.entry-subtitle {
+  margin: 4px 0 0;
+}
+
+.entry-section {
+  padding: 20px 0;
+  border-top: 1px solid #222;
+}
+
+.entry-section-head {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 12px;
+}
+
+.entry-status-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.entry-form {
+  margin-bottom: 16px;
+}
+
+.entry-textarea {
+  width: 100%;
+  background: #111;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  padding: 8px;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+
+.entry-empty {
+  color: #666;
+  font-style: italic;
+}
+
+.entry-note {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.entry-note-text {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #d6ffd6;
+  line-height: 1.5;
+}
+
+.entry-note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.entry-note-date {
+  color: #555;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.entry-icon-btn {
+  background: transparent;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 2px 8px;
+}
+
+.entry-icon-btn:hover {
+  color: var(--red);
+}
+
+.entry-challenge-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.entry-challenge-input {
+  flex: 1;
+}
+
+.entry-challenge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.entry-challenge-check {
+  background: transparent;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.entry-challenge-check.done {
+  background: var(--green);
+  color: var(--black);
+}
+
+.entry-challenge-text {
+  flex: 1;
+  color: #d6ffd6;
+}
+
+.entry-challenge-text.done {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.entry-review-label {
+  display: block;
+  color: var(--cyan);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.entry-rating-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.entry-review-public {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.entry-review-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

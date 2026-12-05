@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { api } from './api';
+import './PublicReview.css';
 
 const PublicReview = () => {
   const { id } = useParams();
@@ -21,51 +22,68 @@ const PublicReview = () => {
 
   if (error) {
     return (
-      <main style={{ padding: '40px', textAlign: 'center' }}>
-        <h1 className="cyberpunk-font fg-red">Review not available</h1>
-        <p style={{ color: '#888' }}>{error}</p>
+      <main className="public-review-error">
+        <h1 className="cyberpunk-font fg-red cyber-glitch-4">Review not available</h1>
+        <p className="cyber-glitch-4 public-review-error-msg">{error}</p>
+        <Link to="/dashboard" className="cyber-button-small bg-green fg-black public-review-back-link">
+          Back to Journal
+          <span className="glitchtext">go_home()</span>
+          <span className="tag">R01</span>
+        </Link>
       </main>
     );
   }
 
   if (!review) {
-    return <p style={{ padding: '40px', textAlign: 'center', color: '#666' }}>Loading...</p>;
+    return <p className="public-review-loading cyber-glitch-3">Loading...</p>;
   }
 
   return (
-    <main style={{ padding: '40px 20px', maxWidth: '720px', margin: '0 auto' }}>
-      <header style={{ marginBottom: '32px' }}>
-        <p className="fg-cyan" style={{ letterSpacing: '0.2em', fontSize: '0.8rem', margin: 0 }}>
-          GAME JOURNAL // PUBLIC REVIEW
-        </p>
-        <h1 className="cyberpunk-font fg-green" style={{ margin: '8px 0 0' }}>
-          {review.title}
+    <main className="public-review-page">
+      <div className="cyber-banner-short bg-cyan fg-black public-review-banner">
+        GAME JOURNAL // PUBLIC REVIEW
+      </div>
+
+      <header className="public-review-header">
+        <h1 className="cyberpunk-font fg-green cyber-glitch-4 public-review-title">
+          <span className="c">&lt;</span>{review.title}<span className="c">/&gt;</span>
         </h1>
         {(review.platform || review.release_year) && (
-          <p style={{ color: '#888', margin: '4px 0 0' }}>
+          <p className="cyber-att-2 fg-cyan public-review-meta">
             {[review.platform, review.release_year].filter(Boolean).join(' · ')}
           </p>
         )}
       </header>
 
-      <div className="cyber-tile ac-green" style={{ padding: '24px' }}>
-        <div style={{ marginBottom: '16px' }}>
+      <div className="cyber-razor-top ac-cyan"></div>
+      <div className="cyber-tile ac-green public-review-tile">
+        <h3 className="cyber-h fg-cyan public-review-section-head">Rating</h3>
+        <div className="public-review-stars">
           {[1, 2, 3, 4, 5].map((r) => (
-            <span
-              key={r}
-              style={{ color: r <= review.rating ? '#446d44' : '#222', fontSize: '1.6rem', marginRight: '4px' }}
-            >
-              ★
-            </span>
+            <span key={r} className={`public-review-star ${r <= review.rating ? 'filled' : ''}`}>★</span>
           ))}
         </div>
-        <p style={{ whiteSpace: 'pre-wrap', margin: 0, color: '#d6ffd6', lineHeight: 1.6 }}>
-          {review.text || <em style={{ color: '#666' }}>No written review.</em>}
+
+        <h3 className="cyber-h fg-cyan public-review-section-head">Review</h3>
+        <p className="public-review-text">
+          {review.text || <em className="entry-empty">No written review.</em>}
         </p>
-        <hr style={{ border: 'none', borderTop: '1px solid #222', margin: '20px 0 12px' }} />
-        <p style={{ color: '#666', fontSize: '0.8rem', margin: 0 }}>
-          Reviewed by {review.author} · {new Date(review.date_written).toLocaleDateString()}
+
+        <hr className="public-review-divider" />
+
+        <p className="cyberpunk-font public-review-byline">
+          <span className="c">author:</span> <span className="p">{review.author}</span>
+          {' '}<span className="c">date:</span> <span className="p">{new Date(review.date_written).toLocaleDateString()}</span>
         </p>
+      </div>
+      <div className="cyber-razor-bottom ac-cyan"></div>
+
+      <div className="public-review-back-wrap">
+        <Link to="/dashboard" className="cyber-button-small bg-green fg-black public-review-back-link">
+          Back to Journal
+          <span className="glitchtext">go_home()</span>
+          <span className="tag">R01</span>
+        </Link>
       </div>
     </main>
   );

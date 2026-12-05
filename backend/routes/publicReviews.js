@@ -13,7 +13,7 @@ router.get('/:id', async (req, res) => {
        JOIN game_entries e ON e.id = r.entry_id
        JOIN games g ON g.id = e.game_id
        JOIN users u ON u.id = r.user_id
-       WHERE r.id = $1 AND r.shared = true`,
+       WHERE r.id = $1 AND r.shared = true`, 
       [req.params.id]
     );
     if (result.rows.length === 0) {

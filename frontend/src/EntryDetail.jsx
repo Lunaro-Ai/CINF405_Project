@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { api } from './api';
+import './EntryDetail.css';
 
 const STATUSES = ['Want to Play', 'Playing', 'Completed', 'Dropped'];
 
@@ -118,45 +119,43 @@ const EntryDetail = () => {
     }
   };
 
-  if (error) return <p style={{ padding: '24px', color: '#ef4444' }}>{error}</p>;
-  if (!entry) return <p style={{ padding: '24px', color: '#666' }}>Loading...</p>;
-
-  const sectionStyle = { padding: '20px 0', borderTop: '1px solid #222' };
-  const h2Style = { color: '#aaa', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' };
+  if (error) return <p className="entry-page fg-red cyber-glitch-4">{error}</p>;
+  if (!entry) return <p className="entry-page cyber-glitch-3">Loading...</p>;
 
   return (
-    <div style={{ padding: '24px', maxWidth: '720px', margin: '0 auto' }}>
-      <Link to="/dashboard" style={{ color: '#aaa', fontSize: '0.9rem', textDecoration: 'none' }}>← Back</Link>
+    <div className="entry-page">
+      <Link to="/dashboard" className="entry-back cyber-a">← Back</Link>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginTop: '16px' }}>
+      <div className="cyber-banner-short bg-cyan fg-black entry-banner">
+        GAME JOURNAL // ENTRY
+      </div>
+
+      <div className="entry-head">
         <div>
-          <h1 style={{ margin: 0, color: '#f2f2f2' }}>{entry.title}</h1>
+          <h1 className="cyberpunk-font fg-green entry-title">
+            <span className="c">&lt;</span>{entry.title}<span className="c">/&gt;</span>
+          </h1>
           {(entry.platform || entry.release_year) && (
-            <p style={{ color: '#888', margin: '4px 0 0' }}>
+            <p className="cyber-att-2 entry-subtitle">
               {[entry.platform, entry.release_year].filter(Boolean).join(' · ')}
             </p>
           )}
         </div>
-        <button onClick={deleteEntry} style={{ background: 'transparent', border: '1px solid #333', color: '#666', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer' }}>
+        <button onClick={deleteEntry} className="cyber-button-small bg-red fg-black">
           Remove
+          <span className="glitchtext">delete_entry()</span>
+          <span className="tag">R98</span>
         </button>
       </div>
 
-      <section style={sectionStyle}>
-        <h2 style={h2Style}>Status</h2>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <section className="entry-section">
+        <h2 className="cyber-h fg-cyan entry-section-head">Status</h2>
+        <div className="entry-status-row">
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => changeStatus(s)}
-              style={{
-                padding: '6px 14px',
-                border: '1px solid #333',
-                borderRadius: '4px',
-                background: entry.status === s ? '#c8102e' : 'transparent',
-                color: entry.status === s ? '#fff' : '#aaa',
-                cursor: 'pointer',
-              }}
+              className={`cyber-button-small ${entry.status === s ? 'bg-green fg-black' : 'fg-green'}`}
             >
               {s}
             </button>
@@ -164,114 +163,121 @@ const EntryDetail = () => {
         </div>
       </section>
 
-      <section style={sectionStyle}>
-        <h2 style={h2Style}>Notes</h2>
-        <form onSubmit={addNote} style={{ marginBottom: '16px' }}>
+      <section className="entry-section">
+        <h2 className="cyber-h fg-cyan entry-section-head">Notes</h2>
+        <form onSubmit={addNote} className="entry-form">
           <textarea
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
             placeholder="Write a note..."
             maxLength={5000}
             rows={3}
-            style={{ width: '100%', background: '#1a1a1a', color: '#f2f2f2', border: '1px solid #333', borderRadius: '4px', padding: '8px', fontFamily: 'inherit' }}
+            className="entry-textarea"
           />
-          <button type="submit" style={{ marginTop: '8px', background: '#c8102e', color: '#fff', border: 'none', padding: '6px 14px', borderRadius: '4px', cursor: 'pointer' }}>
+          <button type="submit" className="cyber-button-small bg-green fg-black">
             Add note
+            <span className="glitchtext">add_note()</span>
+            <span className="tag">R03</span>
           </button>
         </form>
-        {entry.notes.length === 0 && <p style={{ color: '#666' }}>No notes yet.</p>}
+        {entry.notes.length === 0 && <p className="entry-empty">// No notes yet.</p>}
         {entry.notes.map((note) => (
-          <div key={note.id} style={{ background: '#1a1a1a', padding: '12px', borderRadius: '6px', marginBottom: '8px' }}>
-            <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{note.text}</p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
-              <span style={{ color: '#555', fontSize: '0.75rem' }}>{new Date(note.date_written).toLocaleDateString()}</span>
-              <button onClick={() => deleteNote(note.id)} style={{ background: 'transparent', border: 'none', color: '#666', cursor: 'pointer', fontSize: '0.85rem' }}>
-                Delete
-              </button>
+          <div key={note.id} className="cyber-tile ac-green entry-note">
+            <p className="entry-note-text">{note.text}</p>
+            <div className="entry-note-meta">
+              <span className="entry-note-date">{new Date(note.date_written).toLocaleDateString()}</span>
+              <button onClick={() => deleteNote(note.id)} className="entry-icon-btn">Delete</button>
             </div>
           </div>
         ))}
       </section>
 
-      <section style={sectionStyle}>
-        <h2 style={h2Style}>Challenges</h2>
-        <form onSubmit={addChallenge} style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+      <section className="entry-section">
+        <h2 className="cyber-h fg-cyan entry-section-head">Challenges</h2>
+        <form onSubmit={addChallenge} className="entry-challenge-form">
           <input
             type="text"
             value={challengeDesc}
             onChange={(e) => setChallengeDesc(e.target.value)}
             placeholder="e.g. Finish with no deaths"
-            style={{ flex: 1, background: '#1a1a1a', color: '#f2f2f2', border: '1px solid #333', borderRadius: '4px', padding: '8px' }}
+            className="entry-challenge-input"
           />
-          <button type="submit" style={{ background: '#c8102e', color: '#fff', border: 'none', padding: '6px 14px', borderRadius: '4px', cursor: 'pointer' }}>
+          <button type="submit" className="cyber-button-small bg-green fg-black">
             Add
+            <span className="glitchtext">add()</span>
+            <span className="tag">R04</span>
           </button>
         </form>
-        {entry.challenges.length === 0 && <p style={{ color: '#666' }}>No challenges yet.</p>}
+        {entry.challenges.length === 0 && <p className="entry-empty">// No challenges yet.</p>}
         {entry.challenges.map((c) => (
-          <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#1a1a1a', padding: '10px 12px', borderRadius: '6px', marginBottom: '6px' }}>
-            <button onClick={() => toggleChallenge(c.id)} style={{ background: c.done ? '#22c55e' : 'transparent', color: c.done ? '#fff' : '#aaa', border: '1px solid #444', borderRadius: '50%', width: '24px', height: '24px', cursor: 'pointer' }}>
+          <div key={c.id} className="cyber-tile ac-green entry-challenge">
+            <button
+              onClick={() => toggleChallenge(c.id)}
+              className={`entry-challenge-check ${c.done ? 'done' : ''}`}
+            >
               {c.done ? '✓' : ''}
             </button>
-            <span style={{ flex: 1, textDecoration: c.done ? 'line-through' : 'none', color: c.done ? '#666' : '#f2f2f2' }}>{c.description}</span>
-            <button onClick={() => deleteChallenge(c.id)} style={{ background: 'transparent', border: 'none', color: '#666', cursor: 'pointer' }}>×</button>
+            <span className={`entry-challenge-text ${c.done ? 'done' : ''}`}>{c.description}</span>
+            <button onClick={() => deleteChallenge(c.id)} className="entry-icon-btn">×</button>
           </div>
         ))}
       </section>
 
-      <section style={sectionStyle}>
-        <h2 style={h2Style}>Review</h2>
+      <section className="entry-section">
+        <h2 className="cyber-h fg-cyan entry-section-head">Review</h2>
         {entry.status !== 'Completed' ? (
-          <p style={{ color: '#666' }}>Mark the game Completed to write a review.</p>
+          <p className="entry-empty">// Mark the game Completed to write a review.</p>
         ) : (
           <form onSubmit={saveReview}>
-            <label style={{ color: '#aaa', fontSize: '0.85rem' }}>Rating</label>
-            <div style={{ display: 'flex', gap: '6px', marginBottom: '12px' }}>
+            <label className="entry-review-label">Rating</label>
+            <div className="entry-rating-row">
               {[1, 2, 3, 4, 5].map((r) => (
                 <button
                   type="button"
                   key={r}
                   onClick={() => setReviewRating(r)}
-                  style={{
-                    padding: '6px 12px',
-                    border: '1px solid #333',
-                    borderRadius: '4px',
-                    background: reviewRating === r ? '#f59e0b' : 'transparent',
-                    color: reviewRating === r ? '#000' : '#aaa',
-                    cursor: 'pointer',
-                  }}
+                  className={`cyber-button-small ${reviewRating === r ? 'bg-yellow fg-black' : 'fg-yellow'}`}
                 >
                   {r}★
                 </button>
               ))}
             </div>
-            <label style={{ color: '#aaa', fontSize: '0.85rem' }}>Review text</label>
+
+            <label className="entry-review-label">Review text</label>
             <textarea
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
               rows={4}
-              style={{ width: '100%', background: '#1a1a1a', color: '#f2f2f2', border: '1px solid #333', borderRadius: '4px', padding: '8px', fontFamily: 'inherit', marginBottom: '8px' }}
+              className="entry-textarea"
             />
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#aaa', fontSize: '0.9rem', marginBottom: '12px' }}>
+
+            <label className="entry-review-public">
               <input type="checkbox" checked={reviewShared} onChange={(e) => setReviewShared(e.target.checked)} />
               Make public
             </label>
-            <button type="submit" style={{ background: '#c8102e', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}>
-              Save review
-            </button>
-            {entry.review && entry.review.shared && (
-              <button
-                type="button"
-                onClick={() => {
-                  const url = `${window.location.origin}/reviews/${entry.review.id}`;
-                  navigator.clipboard.writeText(url);
-                  alert('Share link copied:\n' + url);
-                }}
-                style={{ marginLeft: '8px', background: 'transparent', color: '#aaa', border: '1px solid #333', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}
-              >
-                Copy share link
+
+            <div className="entry-review-actions">
+              <button type="submit" className="cyber-button-small bg-green fg-black">
+                Save review
+                <span className="glitchtext">save_review()</span>
+                <span className="tag">R05</span>
               </button>
-            )}
+              {entry.review && entry.review.shared && (
+                <button
+                  type="button"
+                  className="cyber-button-small bg-cyan fg-black"
+                  onClick={() => {
+                    const url = `${window.location.origin}/reviews/${entry.review.id}`;
+                    navigator.clipboard.writeText(url);
+                    alert('Share link copied:\n' + url);
+                  }}
+                >
+                  Copy share link
+                  <span className="glitchtext">copy_link()</span>
+                  <span className="tag">R10</span>
+                </button>
+              )}
+            </div>
           </form>
         )}
       </section>

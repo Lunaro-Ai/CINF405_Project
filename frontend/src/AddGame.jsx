@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from './api';
 import './Login.css';
+import './AddGame.css';
 
 const STATUSES = ['Want to Play', 'Playing', 'Completed', 'Dropped'];
 
@@ -32,8 +33,13 @@ const AddGame = () => {
   return (
     <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Add a game</h1>
-        <p className="login-subtitle">Add a game to your journal</p>
+        <div className="cyber-banner-short bg-cyan fg-black addgame-banner">
+          GAME JOURNAL // NEW ENTRY
+        </div>
+        <h1 className="cyberpunk-font fg-green addgame-title">
+          <span className="c">&lt;</span>Add a game<span className="c">/&gt;</span>
+        </h1>
+        <p className="login-subtitle fg-cyan">Add a game to your journal</p>
 
         <label htmlFor="title">Title</label>
         <input
@@ -68,26 +74,22 @@ const AddGame = () => {
         <label htmlFor="status">Status</label>
         <select
           id="status"
+          className="addgame-select"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          style={{
-            padding: '10px',
-            marginBottom: '8px',
-            border: '1px solid #444',
-            borderRadius: '4px',
-            background: '#0d0d0d',
-            color: '#f2f2f2',
-            fontSize: '1rem',
-          }}
         >
           {STATUSES.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
 
-        <button type="submit">Add to journal</button>
+        <button type="submit" className="cyber-button-small bg-green fg-black">
+          Add to journal
+          <span className="glitchtext">add_entry()</span>
+          <span className="tag">R02</span>
+        </button>
 
-        {error && <p className="login-message">{error}</p>}
+        {error && <p className="login-message fg-red">{error}</p>}
         <p className="login-message">
           <Link to="/dashboard">← Back to journal</Link>
         </p>

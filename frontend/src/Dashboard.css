@@ -1,0 +1,89 @@
+.dashboard-page {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.dashboard-banner {
+  margin-bottom: 16px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dashboard-title {
+  margin: 0;
+}
+
+.dashboard-user-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dashboard-user-name {
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+.dashboard-divider {
+  margin-bottom: 20px;
+}
+
+.dashboard-filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-add-link {
+  margin-left: auto;
+  text-decoration: none;
+}
+
+.dashboard-error {
+  margin-top: 0;
+}
+
+.dashboard-empty {
+  color: #666;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  padding: 16px;
+  text-decoration: none;
+  color: #d6ffd6;
+  display: block;
+}
+
+.dashboard-card-status {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.dashboard-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.dashboard-card-platform {
+  margin: 6px 0 0;
+  color: #888;
+  font-size: 0.8rem;
+}
