@@ -3,6 +3,9 @@
 }
 
 :root {
+  --green: #c71f3a;
+  --cyan: #ff8899;
+  --red: #f0a010;
   --fg: var(--green);
   --ac: var(--green);
   --button-shadow-primary: var(--green);
@@ -17,6 +20,18 @@ body {
   padding: 0;
   min-height: 100vh;
   font-family: "Oxanium", "BlenderProBook", system-ui, sans-serif;
+}
+
+body {
+  background-image: linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.72)), var(--app-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="light"] body {
+  background-image: linear-gradient(rgba(250, 240, 240, 0.88), rgba(250, 240, 240, 0.88)), var(--app-bg-image) !important;
 }
 
 a {
@@ -38,4 +53,175 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: 1px solid var(--green);
+}
+
+.btn {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: rgba(199, 31, 58, 0.18);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #9a1628;
+}
+
+.btn-secondary {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 136, 153, 0.12);
+}
+
+.btn-danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.btn-danger:hover {
+  background: rgba(240, 160, 16, 0.14);
+}
+
+.page-header {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 0 0 8px;
+}
+
+html[data-theme="light"] {
+  --green: #8a1522;
+  --cyan: #b04050;
+  --red: #9a6500;
+}
+
+html[data-theme="light"] body {
+  background-color: #faf0f0 !important;
+  color: var(--green);
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #ffffff;
+  color: var(--green);
+}
+
+html[data-theme="light"] .btn:hover {
+  background: rgba(138, 21, 34, 0.1);
+}
+
+html[data-theme="light"] .btn-primary {
+  color: #fff;
+}
+
+html[data-theme="light"] .btn-primary:hover {
+  background: #6a1019;
+}
+
+html[data-theme="light"] .btn-secondary:hover {
+  background: rgba(176, 64, 80, 0.1);
+}
+
+html[data-theme="light"] .btn-danger:hover {
+  background: rgba(154, 101, 0, 0.1);
+}
+
+html[data-theme="light"] .login-form {
+  background: #ffffff;
+  border-color: var(--green);
+}
+
+html[data-theme="light"] .login-subtitle,
+html[data-theme="light"] .login-message {
+  color: #666;
+}
+
+html[data-theme="light"] .dashboard-header {
+  border-bottom-color: #d4d1c8;
+}
+
+html[data-theme="light"] .dashboard-card,
+html[data-theme="light"] .entry-note,
+html[data-theme="light"] .entry-challenge,
+html[data-theme="light"] .public-review-tile {
+  background: #ffffff;
+  border-color: #e8d4d7;
+  border-left-color: var(--green);
+  color: #3a1a1e;
+}
+
+html[data-theme="light"] .dashboard-card:hover {
+  border-color: var(--cyan);
+  border-left-color: var(--cyan);
+  background: #fff6f6;
+}
+
+html[data-theme="light"] .dashboard-card-title,
+html[data-theme="light"] .entry-title,
+html[data-theme="light"] .dashboard-title,
+html[data-theme="light"] .public-review-title,
+html[data-theme="light"] .dashboard-first-empty h2 {
+  color: var(--green);
+}
+
+html[data-theme="light"] .entry-note-text,
+html[data-theme="light"] .public-review-text,
+html[data-theme="light"] .entry-challenge-text {
+  color: #3a1a1e;
+}
+
+html[data-theme="light"] .entry-section,
+html[data-theme="light"] .public-review-header,
+html[data-theme="light"] .entry-head,
+html[data-theme="light"] .public-review-divider {
+  border-color: #e8d4d7;
+}
+
+html[data-theme="light"] .dashboard-empty,
+html[data-theme="light"] .entry-empty,
+html[data-theme="light"] .dashboard-card-platform,
+html[data-theme="light"] .dashboard-first-empty-text,
+html[data-theme="light"] .entry-subtitle,
+html[data-theme="light"] .public-review-meta,
+html[data-theme="light"] .public-review-byline,
+html[data-theme="light"] .entry-note-date,
+html[data-theme="light"] .entry-icon-btn {
+  color: #8a6666;
+}
+
+html[data-theme="light"] .public-review-star {
+  color: #e8d4d7;
+}
+
+html[data-theme="light"] .public-review-star.filled {
+  color: var(--green);
+}
+
+html[data-theme="light"] .entry-back {
+  color: #8a6666;
+}
+
+html[data-theme="light"] .dashboard-first-empty {
+  border-color: var(--green);
 }

@@ -1,39 +1,38 @@
 .dashboard-page {
-  padding: 24px;
+  padding: 56px 32px;
   max-width: 1000px;
   margin: 0 auto;
-}
-
-.dashboard-banner {
-  margin-bottom: 16px;
 }
 
 .dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  gap: 16px;
+  margin-bottom: 48px;
+  gap: 20px;
   flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #222;
 }
 
 .dashboard-title {
   margin: 0;
+  color: var(--green);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-size: 1.8rem;
 }
 
 .dashboard-user-wrap {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 .dashboard-user-name {
   letter-spacing: 0.08em;
   font-size: 0.85rem;
-}
-
-.dashboard-divider {
-  margin-bottom: 20px;
+  color: var(--cyan);
 }
 
 .dashboard-filter-row {
@@ -41,12 +40,11 @@
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 
 .dashboard-add-link {
   margin-left: auto;
-  text-decoration: none;
 }
 
 .dashboard-error {
@@ -55,6 +53,25 @@
 
 .dashboard-empty {
   color: #666;
+  font-size: 0.9rem;
+}
+
+.dashboard-first-empty {
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px dashed var(--green);
+  margin: 24px 0;
+}
+
+.dashboard-first-empty h2 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.dashboard-first-empty-text {
+  color: #888;
+  margin: 0 0 24px;
 }
 
 .dashboard-grid {
@@ -64,26 +81,44 @@
 }
 
 .dashboard-card {
-  padding: 16px;
+  padding: 20px;
+  background: rgba(15, 15, 15, 0.85);
+  border: 1px solid #222;
+  border-left: 2px solid var(--green);
   text-decoration: none;
-  color: #d6ffd6;
+  color: #f0d4d7;
   display: block;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dashboard-card:hover {
+  border-color: var(--cyan);
+  border-left-color: var(--cyan);
+  background: #121212;
 }
 
 .dashboard-card-status {
   font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
   margin-bottom: 8px;
   text-transform: uppercase;
+  color: var(--cyan);
 }
 
 .dashboard-card-title {
   margin: 0;
   font-size: 1.05rem;
+  color: var(--green);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .dashboard-card-platform {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: #888;
   font-size: 0.8rem;
+}
+
+.dashboard-first-empty {
+  padding: 56px 32px;
 }

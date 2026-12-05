@@ -26,8 +26,8 @@ const Register = () => {
   return (
     <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Game Journal</h1>
-        <p className="login-subtitle">Create your account</p>
+        <h1>Create account</h1>
+        <p className="login-subtitle">New to the journal? Sign up below.</p>
 
         <label htmlFor="display-name">Display name</label>
         <input
@@ -57,9 +57,9 @@ const Register = () => {
           required
         />
 
-        <button type="submit">Register</button>
+        <button type="submit" className="btn btn-primary">Register</button>
 
-        {error && <p className="login-message">{error}</p>}
+        {error && <p className="login-message fg-red">{error}</p>}
         <p className="login-message">
           Already have an account? <Link to="/login">Log in</Link>
         </p>

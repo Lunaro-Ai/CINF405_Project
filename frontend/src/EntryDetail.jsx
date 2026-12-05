@@ -12,6 +12,8 @@ const EntryDetail = () => {
   const [error, setError] = useState('');
 
   const [noteText, setNoteText] = useState('');
+  const [editingNoteId, setEditingNoteId] = useState(null);
+  const [editingText, setEditingText] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewText, setReviewText] = useState('');
   const [reviewShared, setReviewShared] = useState(false);
@@ -60,6 +62,31 @@ const EntryDetail = () => {
     try {
       await api.deleteNote(id, noteId);
       setEntry({ ...entry, notes: entry.notes.filter((n) => n.id !== noteId) });
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  const startEditNote = (note) => {
+    setEditingNoteId(note.id);
+    setEditingText(note.text);
+  };
+
+  const cancelEditNote = () => {
+    setEditingNoteId(null);
+    setEditingText('');
+  };
+
+  const saveEditNote = async (noteId) => {
+    if (!editingText.trim()) return;
+    try {
+      const updated = await api.updateNote(id, noteId, editingText);
+      setEntry({
+        ...entry,
+        notes: entry.notes.map((n) => (n.id === noteId ? updated : n)),
+      });
+      setEditingNoteId(null);
+      setEditingText('');
     } catch (err) {
       alert(err.message);
     }
@@ -119,43 +146,33 @@ const EntryDetail = () => {
     }
   };
 
-  if (error) return <p className="entry-page fg-red cyber-glitch-4">{error}</p>;
-  if (!entry) return <p className="entry-page cyber-glitch-3">Loading...</p>;
+  if (error) return <p className="entry-page fg-red">{error}</p>;
+  if (!entry) return <p className="entry-page entry-loading">Loading...</p>;
 
   return (
     <div className="entry-page">
-      <Link to="/dashboard" className="entry-back cyber-a">← Back</Link>
-
-      <div className="cyber-banner-short bg-cyan fg-black entry-banner">
-        GAME JOURNAL // ENTRY
-      </div>
+      <Link to="/dashboard" className="entry-back">← Back</Link>
 
       <div className="entry-head">
         <div>
-          <h1 className="cyberpunk-font fg-green entry-title">
-            <span className="c">&lt;</span>{entry.title}<span className="c">/&gt;</span>
-          </h1>
+          <h1 className="entry-title">{entry.title}</h1>
           {(entry.platform || entry.release_year) && (
-            <p className="cyber-att-2 entry-subtitle">
+            <p className="entry-subtitle">
               {[entry.platform, entry.release_year].filter(Boolean).join(' · ')}
             </p>
           )}
         </div>
-        <button onClick={deleteEntry} className="cyber-button-small bg-red fg-black">
-          Remove
-          <span className="glitchtext">delete_entry()</span>
-          <span className="tag">R98</span>
-        </button>
+        <button onClick={deleteEntry} className="btn btn-danger">Remove</button>
       </div>
 
       <section className="entry-section">
-        <h2 className="cyber-h fg-cyan entry-section-head">Status</h2>
+        <h2 className="entry-section-head">Status</h2>
         <div className="entry-status-row">
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => changeStatus(s)}
-              className={`cyber-button-small ${entry.status === s ? 'bg-green fg-black' : 'fg-green'}`}
+              className={`btn ${entry.status === s ? 'btn-primary' : ''}`}
             >
               {s}
             </button>
@@ -164,7 +181,7 @@ const EntryDetail = () => {
       </section>
 
       <section className="entry-section">
-        <h2 className="cyber-h fg-cyan entry-section-head">Notes</h2>
+        <h2 className="entry-section-head">Notes</h2>
         <form onSubmit={addNote} className="entry-form">
           <textarea
             value={noteText}
@@ -174,26 +191,46 @@ const EntryDetail = () => {
             rows={3}
             className="entry-textarea"
           />
-          <button type="submit" className="cyber-button-small bg-green fg-black">
-            Add note
-            <span className="glitchtext">add_note()</span>
-            <span className="tag">R03</span>
-          </button>
+          <button type="submit" className="btn btn-primary">Add note</button>
         </form>
         {entry.notes.length === 0 && <p className="entry-empty">// No notes yet.</p>}
         {entry.notes.map((note) => (
-          <div key={note.id} className="cyber-tile ac-green entry-note">
-            <p className="entry-note-text">{note.text}</p>
-            <div className="entry-note-meta">
-              <span className="entry-note-date">{new Date(note.date_written).toLocaleDateString()}</span>
-              <button onClick={() => deleteNote(note.id)} className="entry-icon-btn">Delete</button>
-            </div>
+          <div key={note.id} className="entry-note">
+            {editingNoteId === note.id ? (
+              <>
+                <textarea
+                  value={editingText}
+                  onChange={(e) => setEditingText(e.target.value)}
+                  maxLength={5000}
+                  rows={3}
+                  className="entry-textarea"
+                />
+                <div className="entry-note-meta">
+                  <span className="entry-note-date">{new Date(note.date_written).toLocaleDateString()}</span>
+                  <div className="entry-note-actions">
+                    <button onClick={() => saveEditNote(note.id)} className="entry-icon-btn entry-icon-btn-save">Save</button>
+                    <button onClick={cancelEditNote} className="entry-icon-btn">Cancel</button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="entry-note-text">{note.text}</p>
+                <div className="entry-note-meta">
+                  <span className="entry-note-date">{new Date(note.date_written).toLocaleDateString()}</span>
+                  <div className="entry-note-actions">
+                    <button onClick={() => startEditNote(note)} className="entry-icon-btn">Edit</button>
+                    <button onClick={() => deleteNote(note.id)} className="entry-icon-btn">Delete</button>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         ))}
       </section>
 
       <section className="entry-section">
-        <h2 className="cyber-h fg-cyan entry-section-head">Challenges</h2>
+        <h2 className="entry-section-head">Challenges</h2>
         <form onSubmit={addChallenge} className="entry-challenge-form">
           <input
             type="text"
@@ -202,15 +239,11 @@ const EntryDetail = () => {
             placeholder="e.g. Finish with no deaths"
             className="entry-challenge-input"
           />
-          <button type="submit" className="cyber-button-small bg-green fg-black">
-            Add
-            <span className="glitchtext">add()</span>
-            <span className="tag">R04</span>
-          </button>
+          <button type="submit" className="btn btn-primary">Add</button>
         </form>
         {entry.challenges.length === 0 && <p className="entry-empty">// No challenges yet.</p>}
         {entry.challenges.map((c) => (
-          <div key={c.id} className="cyber-tile ac-green entry-challenge">
+          <div key={c.id} className="entry-challenge">
             <button
               onClick={() => toggleChallenge(c.id)}
               className={`entry-challenge-check ${c.done ? 'done' : ''}`}
@@ -224,7 +257,7 @@ const EntryDetail = () => {
       </section>
 
       <section className="entry-section">
-        <h2 className="cyber-h fg-cyan entry-section-head">Review</h2>
+        <h2 className="entry-section-head">Review</h2>
         {entry.status !== 'Completed' ? (
           <p className="entry-empty">// Mark the game Completed to write a review.</p>
         ) : (
@@ -236,7 +269,7 @@ const EntryDetail = () => {
                   type="button"
                   key={r}
                   onClick={() => setReviewRating(r)}
-                  className={`cyber-button-small ${reviewRating === r ? 'bg-yellow fg-black' : 'fg-yellow'}`}
+                  className={`btn ${reviewRating === r ? 'btn-primary' : ''}`}
                 >
                   {r}★
                 </button>
@@ -257,15 +290,11 @@ const EntryDetail = () => {
             </label>
 
             <div className="entry-review-actions">
-              <button type="submit" className="cyber-button-small bg-green fg-black">
-                Save review
-                <span className="glitchtext">save_review()</span>
-                <span className="tag">R05</span>
-              </button>
+              <button type="submit" className="btn btn-primary">Save review</button>
               {entry.review && entry.review.shared && (
                 <button
                   type="button"
-                  className="cyber-button-small bg-cyan fg-black"
+                  className="btn btn-secondary"
                   onClick={() => {
                     const url = `${window.location.origin}/reviews/${entry.review.id}`;
                     navigator.clipboard.writeText(url);
@@ -273,8 +302,6 @@ const EntryDetail = () => {
                   }}
                 >
                   Copy share link
-                  <span className="glitchtext">copy_link()</span>
-                  <span className="tag">R10</span>
                 </button>
               )}
             </div>

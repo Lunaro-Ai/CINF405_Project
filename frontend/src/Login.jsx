@@ -25,7 +25,7 @@ const Login = () => {
   return (
     <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Game Journal</h1>
+        <h1>Welcome back</h1>
         <p className="login-subtitle">Log in to your journal</p>
 
         <label htmlFor="email">Email</label>
@@ -47,9 +47,9 @@ const Login = () => {
           required
         />
 
-        <button type="submit">Log in</button>
+        <button type="submit" className="btn btn-primary">Log in</button>
 
-        {error && <p className="login-message">{error}</p>}
+        {error && <p className="login-message fg-red">{error}</p>}
         <p className="login-message">
           No account? <Link to="/register">Register</Link>
         </p>

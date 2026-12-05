@@ -33,13 +33,8 @@ const AddGame = () => {
   return (
     <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit}>
-        <div className="cyber-banner-short bg-cyan fg-black addgame-banner">
-          GAME JOURNAL // NEW ENTRY
-        </div>
-        <h1 className="cyberpunk-font fg-green addgame-title">
-          <span className="c">&lt;</span>Add a game<span className="c">/&gt;</span>
-        </h1>
-        <p className="login-subtitle fg-cyan">Add a game to your journal</p>
+        <h1>Add a game</h1>
+        <p className="login-subtitle">Add a game to your journal</p>
 
         <label htmlFor="title">Title</label>
         <input
@@ -83,11 +78,7 @@ const AddGame = () => {
           ))}
         </select>
 
-        <button type="submit" className="cyber-button-small bg-green fg-black">
-          Add to journal
-          <span className="glitchtext">add_entry()</span>
-          <span className="tag">R02</span>
-        </button>
+        <button type="submit" className="btn btn-primary">Add to journal</button>
 
         {error && <p className="login-message fg-red">{error}</p>}
         <p className="login-message">
